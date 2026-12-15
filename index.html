@@ -94,6 +94,18 @@ button.thumb:hover .play{transform:scale(1.08)}
 .serv article{background:var(--papel);padding:1.6rem;box-shadow:var(--sombra);border-top:4px solid var(--oliva)}
 .serv .n{font:400 2.4rem "DM Serif Display",serif;color:var(--terra)}
 .serv h3{font-size:1.4rem;margin:.2rem 0 .5rem}
+/* VALORES */
+.intro{max-width:56ch;margin-bottom:2rem}
+.precos{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
+.precos article{background:var(--papel);padding:1.8rem;box-shadow:var(--sombra);border-top:4px solid var(--terra)}
+.precos h3{font-size:1.6rem;margin-bottom:.2rem}
+.precos .sub{font-size:.95rem;color:var(--oliva);margin-bottom:1rem}
+.precos ul{list-style:none;padding:0}
+.precos li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.75rem 0;border-bottom:1px dashed rgba(58,42,34,.25)}
+.precos li:last-child{border-bottom:0}
+.precos li b{font:400 1.6rem "DM Serif Display",serif;color:var(--terra);white-space:nowrap}
+.inclui{margin:2rem 0 1.6rem;padding:1.4rem 1.6rem;border:2px dashed var(--oliva);border-radius:6px}
+.inclui h3{font-size:1.3rem;margin-bottom:.4rem}
 /* NÚMEROS */
 .mets{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin:2rem 0}
 .mets div{text-align:center;padding:1.4rem 1rem;background:var(--papel);box-shadow:var(--sombra)}
@@ -144,7 +156,7 @@ footer a{margin:0 .6rem}
  #burger{display:block}
  #links{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;background:var(--linho);padding:1rem 1.25rem;gap:1rem;border-bottom:1px solid rgba(58,42,34,.15)}
  #links.on{display:flex}
- .hero,.sobre,.contato,.tres,.deps,.res{grid-template-columns:1fr}
+ .hero,.sobre,.contato,.tres,.deps,.res,.precos{grid-template-columns:1fr}
  .gal,.mets{grid-template-columns:repeat(2,1fr)}
  .serv{grid-template-columns:1fr}
  .obj{display:none}
@@ -169,6 +181,7 @@ footer a{margin:0 .6rem}
   <li><a href="#trabalhos">Trabalhos</a></li>
   <li><a href="fotos.html">Fotos</a></li>
   <li><a href="#servicos">Serviços</a></li>
+  <li><a href="#valores">Valores</a></li>
   <!-- Números: oculto por enquanto. Para mostrar, apague esta linha de comentário e a de baixo, e o "hidden" da seção NÚMEROS.
   <li><a href="#numeros">Números</a></li> -->
   <li><a href="#contato">Contato</a></li>
@@ -238,6 +251,17 @@ footer a{margin:0 .6rem}
  <div class="wrap">
   <h2 class="rv">Como eu te <em>ajudo</em></h2>
   <div class="serv" id="serv"></div>
+ </div>
+</section>
+
+<!-- 5b. VALORES (os números ficam no script, em PACOTES) -->
+<section id="valores">
+ <div class="wrap">
+  <h2 class="rv">Meus <em>valores</em></h2>
+  <p class="intro rv">Vídeos de 30 a 60 segundos, com roteiro, gravação e edição inclusos.</p>
+  <div class="precos" id="precos"></div>
+  <div class="inclui rv"><h3>Como funciona</h3><ul class="prom" id="inclui"></ul></div>
+  <a class="btn rv" id="bpreco" href="#" target="_blank" rel="noopener">Quero um orçamento</a>
  </div>
 </section>
 
@@ -360,6 +384,13 @@ var SERVICOS=[
  {t:"Pacote mensal",d:"Vários conteúdos por mês com valor combinado e prazo fixo."}
 ];
 
+/* ===== VALORES (edite os preços aqui) ===== */
+var PACOTES=[
+ {t:"Só vídeos",sub:"Uso orgânico por 3 meses incluso.",itens:[["1 vídeo","R$ 250"],["3 vídeos","R$ 650"],["5 vídeos","R$ 1.000"]]},
+ {t:"Vídeos + fotos",sub:"Vídeos e fotos do produto no mesmo pedido.",itens:[["1 vídeo + 3 fotos","R$ 380"],["3 vídeos + 5 fotos","R$ 850"],["5 vídeos + 10 fotos","R$ 1.350"]]}
+];
+var COMO_FUNCIONA=["Roteiro, gravação e edição inclusos","Uso orgânico por 3 meses incluso","1 rodada de revisão incluída","Entrega em até 5 dias úteis após o recebimento do produto"];
+
 /* ===== MÉTRICAS (troque "to" pelo número real) ===== */
 var METRICAS=[{to:0,pre:"+",l:"vídeos entregues"},{to:0,pre:"+",l:"marcas atendidas"},{to:0,pre:"+",l:"views somadas"},{to:0,pre:"",l:"avaliação média"}];
 
@@ -432,6 +463,8 @@ $("filtros").addEventListener("click",function(e){
  document.querySelectorAll(".item").forEach(function(it){it.hidden=!(b.dataset.n==="Todos"||it.dataset.n===b.dataset.n)});
 });
 
+$("precos").innerHTML=PACOTES.map(function(p){return '<article class="rv"><h3>'+esc(p.t)+'</h3><p class="sub">'+esc(p.sub)+'</p><ul>'+p.itens.map(function(i){return '<li><span>'+esc(i[0])+'</span><b>'+esc(i[1])+'</b></li>'}).join("")+'</ul></article>'}).join("");
+$("inclui").innerHTML=COMO_FUNCIONA.map(function(c){return '<li>'+esc(c)+'</li>'}).join("");
 $("serv").innerHTML=SERVICOS.map(function(s,i){return '<article class="rv"><div class="n">'+fmt(i+1)+'</div><h3>'+s.t+'</h3><p>'+s.d+'</p></article>'}).join("");
 $("mets").innerHTML=METRICAS.filter(comValor).map(function(m){return '<div class="rv"><b data-to="'+m.to+'" data-pre="'+m.pre+'">'+m.pre+fmt(m.to)+'</b>'+m.l+'</div>'}).join("");
 $("res").innerHTML=RESULTADOS.map(function(r){return '<div class="rv"><h3>'+r.t+'</h3><p>'+r.d+'</p></div>'}).join("");
@@ -440,7 +473,7 @@ $("deps").innerHTML=DEPOIMENTOS.map(function(d){return '<blockquote class="rv"><
 /* contatos */
 var wa="https://wa.me/"+PERFIL.whats+"?text="+encodeURIComponent("Oi Luana! Vi seu portfólio e quero conversar.");
 var mail="mailto:"+PERFIL.email, ig="https://instagram.com/"+PERFIL.insta, tt="https://www.tiktok.com/@"+PERFIL.tiktok;
-$("bz").href=wa;$("be").href=mail;$("bi").href=ig;$("bt").href=tt;$("fw").href=wa;$("fe2").href=mail;$("fi").href=ig;$("ft").href=tt;
+$("bpreco").href="https://wa.me/"+PERFIL.whats+"?text="+encodeURIComponent("Oi Luana! Vi seus valores no portfólio e quero um orçamento.");$("bz").href=wa;$("be").href=mail;$("bi").href=ig;$("bt").href=tt;$("fw").href=wa;$("fe2").href=mail;$("fi").href=ig;$("ft").href=tt;
 /* os botões mostram o contato escrito, para a marca poder copiar */
 $("bz").textContent="WhatsApp "+PERFIL.whatsTexto;$("be").textContent=PERFIL.email;
 $("bi").textContent="Instagram @"+PERFIL.insta;$("bt").textContent="TikTok @"+PERFIL.tiktok;
